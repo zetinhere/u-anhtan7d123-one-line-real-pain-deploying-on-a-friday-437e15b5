@@ -88,7 +88,7 @@ def main():
     line = pick_winner()
     assert 1 <= len(line) <= MAX_CHARS, len(line)
     assert line.strip() and "\n" not in line
-    out_dir = Path("/output")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
     except OSError:
